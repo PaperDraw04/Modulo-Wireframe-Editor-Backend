@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://agile.uci.cu/wireframe"
+           xmlns="http://agile.uci.cu/wireframe">
+
+  <xs:element name="wireframe">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="metadata" type="MetadataType" minOccurs="1" maxOccurs="1"/>
+        <xs:element name="componentes" type="ComponentesType" minOccurs="1" maxOccurs="1"/>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="MetadataType">
+    <xs:sequence>
+      <xs:element name="id" type="xs:string"/>
+      <xs:element name="nombre" type="xs:string"/>
+      <xs:element name="tipoDispositivo" type="TipoDispositivoType"/>
+      <xs:element name="creadoEn" type="xs:dateTime"/>
+      <xs:element name="modificadoEn" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ComponentesType">
+    <xs:sequence>
+      <xs:element name="componente" type="ComponenteType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="ComponenteType">
+    <xs:sequence>
+      <xs:element name="etiqueta" type="xs:string" minOccurs="0"/>
+      <xs:element name="requisitoVinculado" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="id" type="xs:string" use="required"/>
+    <xs:attribute name="tipo" type="TipoComponenteType" use="required"/>
+    <xs:attribute name="x" type="xs:int" use="required"/>
+    <xs:attribute name="y" type="xs:int" use="required"/>
+    <xs:attribute name="width" type="xs:int" use="required"/>
+    <xs:attribute name="height" type="xs:int" use="required"/>
+  </xs:complexType>
+
+  <xs:simpleType name="TipoDispositivoType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="escritorio"/>
+      <xs:enumeration value="tablet"/>
+      <xs:enumeration value="móvil"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="TipoComponenteType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="botón"/>
+      <xs:enumeration value="campoTexto"/>
+      <xs:enumeration value="contenedor"/>
+      <xs:enumeration value="tarjeta"/>
+      <xs:enumeration value="icono"/>
+      <xs:enumeration value="texto"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+</xs:schema>
